@@ -10,4 +10,5 @@ uvicorn
 dagshub
 statsmodels
 seaborn
+dotenv
 -e .

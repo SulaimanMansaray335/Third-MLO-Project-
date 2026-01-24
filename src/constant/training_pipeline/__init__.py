@@ -10,6 +10,7 @@ TARGET_COLUMN:str = "quality"
 PIPELINE_NAME:str = "src"
 ARTIFACT_DIR:str = "artifacts"
 FILE_NAME:str = "winedata.csv"
+
 TRAIN_FILE_NAME:str = "train.csv"
 TEST_FILE_NAME:str = "test.csv"
 
