@@ -21,4 +21,10 @@ class DataValidation:
         except Exception as e:
             raise CustomException(e, sys)
         
+    def initiate_data_validation(self) -> DataValidationArtifact:
+        try:
+            pass
+        except Exception as e:
+            raise CustomException(e, sys)
+        
     
