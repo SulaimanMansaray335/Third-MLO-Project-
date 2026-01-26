@@ -15,6 +15,7 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.ensemble import AdaBoostRegressor, RandomForestRegressor
 from xgboost.sklearn import XGBRegressor
+import mlflow
 
 class ModelTrainer:
     def __init__(self, model_trainer_config:ModelTrainerConfig, data_transformation_artifact:DataTransformationArtifact):
@@ -23,6 +24,17 @@ class ModelTrainer:
             self.data_transformation_artifact = data_transformation_artifact
         except Exception as e:
             raise CustomException(e, sys)
+        
+    def track_mlflow(self, best_model, regressionmetric):
+        with mlflow.start_run():
+            r2_score = regressionmetric.r2_score
+            mae_score = regressionmetric.mae_Score
+            mse_score = regressionmetric.mse_score
+
+            mlflow.log_metric("r2_score", r2_score)
+            mlflow.log_metric("mae_score", mae_score)
+            mlflow.log_metric("mse_score", mse_score)
+            mlflow.sklearn.log_modl(best_model, "model")
         
     def train_model(self, x_train, y_train, x_test, y_test):
         models = {
@@ -51,23 +63,23 @@ class ModelTrainer:
                 "min_samples_split": [2, 5]},
                 
                 "K-Neighbors Regressor":{
-                "model__n_neighbors": [3, 5, 7, 11], 
-                "model__weights": ["uniform", "distance"]},
+                "n_neighbors": [3, 5, 7, 11], 
+                "weights": ["uniform", "distance"]},
                 
                 "Adaboost Regressor":{
-                "model__n_estimators": [100, 300, 600], 
-                "model__learning_rate": [0.01, 0.05, 0.1, 0.2], 
-                "model__loss": ["linear", "square", "exponential"]},
+                "n_estimators": [100, 300, 600], 
+                "learning_rate": [0.01, 0.05, 0.1, 0.2], 
+                "loss": ["linear", "square", "exponential"]},
 
                 "XGBoost Regressor":{
-                "model__n_estimators": [100, 300, 600],
-                "model__max_depth": [3, 5, 8],
-                "model__learning_rate": [0.01, 0.05, 0.1],
-                "model__subsample": [0.8, 1.0],
-                "model__colsample_bytree": [0.8, 1.0],
-                "model__min_child_weight": [1, 5],
-                "model__reg_alpha": [0.0, 0.1, 1.0],
-                "model__reg_lambda": [1.0, 5.0, 10.0]
+                "n_estimators": [100, 300, 600],
+                "max_depth": [3, 5, 8],
+                "learning_rate": [0.01, 0.05, 0.1],
+                "subsample": [0.8, 1.0],
+                "colsample_bytree": [0.8, 1.0],
+                "min_child_weight": [1, 5],
+                "reg_alpha": [0.0, 0.1, 1.0],
+                "reg_lambda": [1.0, 5.0, 10.0]
             }
 
         }
@@ -84,10 +96,13 @@ class ModelTrainer:
 
         regression_train_metric = get_regression_score(y_true = y_train, y_pred = y_train_pred)
 
+        self.track_mlflow(best_model, regression_train_metric)
 
         y_test_pred = best_model.predict(x_test)
 
         regression_test_metric = get_regression_score(y_true = y_test, y_pred = y_test_pred)
+
+        self.track_mlflow(best_model, regression_test_metric)
 
         preprocessor = load_obj(file_path = self.data_transformation_artifact.transformed_object_file_path)
 
@@ -96,6 +111,8 @@ class ModelTrainer:
 
         Wine_Model = WineModel(preprocessor = preprocessor, model = best_model)
         save_obj(self.model_trainer_config.trained_model_file_path, obj = WineModel)
+
+        save_obj("final_model/model.pk1", best_model)
 
         model_trainer_artifact = ModelTrainerArtifact(trained_model_file_path = self.model_trainer_config.trained_model_file_path,
                              train_metric_artifact = regression_train_metric,
