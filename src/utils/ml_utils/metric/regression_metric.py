@@ -14,7 +14,7 @@ def get_regression_score(y_true, y_pred) -> RegressionMetricArtifact:
         regression_metric = RegressionMetricArtifact(
             r2_score = model_r2_score,
             mean_absolute_error = model_mae_score,
-            mean_Squared_error = model_mse_score
+            mean_squared_error = model_mse_score
         )
         return regression_metric
     except Exception as e:

@@ -22,6 +22,9 @@ src/exception/__init__.py
 src/exception/exception.py
 src/logging/__init__.py
 src/logging/logger.py
+src/pipeline/__init__.py
+src/pipeline/batch_prediction.py
+src/pipeline/training_pipeline.py
 src/utils/__init__.py
 src/utils/main_utils/__init__.py
 src/utils/main_utils/utils.py
