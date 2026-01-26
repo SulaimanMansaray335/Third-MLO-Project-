@@ -1,0 +1,36 @@
+alcohol:
+  drift_status: false
+  p_value: 0.9976726770050608
+chlorides:
+  drift_status: false
+  p_value: 0.6744426319674044
+citric acid:
+  drift_status: true
+  p_value: 0.20234327182526773
+density:
+  drift_status: true
+  p_value: 0.34601700951210823
+fixed acidity:
+  drift_status: true
+  p_value: 0.06289225383536408
+free sulfur dioxide:
+  drift_status: true
+  p_value: 0.3321130695921333
+pH:
+  drift_status: true
+  p_value: 0.4585329411330612
+quality:
+  drift_status: false
+  p_value: 0.7001978523908743
+residual sugar:
+  drift_status: false
+  p_value: 0.873224881764923
+sulphates:
+  drift_status: false
+  p_value: 0.9875839409824937
+total sulfur dioxide:
+  drift_status: false
+  p_value: 0.7969939256499191
+volatile acidity:
+  drift_status: true
+  p_value: 0.22687042761364404
