@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/tariq/Desktop/Third%20MLO%20Project/mlruns/0/bf7bfb60e03f4f46877f54c5cd20d018/artifacts
+end_time: 1769460673411
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: bf7bfb60e03f4f46877f54c5cd20d018
+run_name: brawny-toad-333
+run_uuid: bf7bfb60e03f4f46877f54c5cd20d018
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769460673381
+status: 4
+tags: []
+user_id: tariq
