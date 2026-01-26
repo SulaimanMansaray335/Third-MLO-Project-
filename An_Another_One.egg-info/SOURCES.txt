@@ -25,3 +25,8 @@ src/logging/logger.py
 src/utils/__init__.py
 src/utils/main_utils/__init__.py
 src/utils/main_utils/utils.py
+src/utils/ml_utils/__init__.py
+src/utils/ml_utils/metric/__init__.py
+src/utils/ml_utils/metric/regression_metric.py
+src/utils/ml_utils/model/__init__.py
+src/utils/ml_utils/model/estimator.py

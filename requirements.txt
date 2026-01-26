@@ -13,4 +13,5 @@ seaborn
 dotenv
 dill
 pyaml
+xgboost
 -e .
