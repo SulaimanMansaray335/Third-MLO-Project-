@@ -1,17 +1,18 @@
 mlflow==2.5.0
-pandas
-numpy
-scikit-learn
+pandas==2.1.3
+numpy==1.26.3
+scikit-learn==1.2.2
 certifi
-pymongo
 pymongo[srv]==3.12
 fastapi
 uvicorn
 dagshub
 statsmodels
 seaborn
-dotenv
+python-dotenv
 dill
-pyaml
-xgboost-cpu
+pyyaml
+xgboost==1.7.6
+pyarrow==12.0.1
+scipy==1.10.1
 -e .
