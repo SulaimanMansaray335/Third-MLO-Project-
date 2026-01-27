@@ -1,0 +1,3 @@
+[ 2026-01-26 18:38:35,777 ] 97 werkzeug - INFO - 127.0.0.1 - - [26/Jan/2026 18:38:35] "POST /predictdata HTTP/1.1" 200 -
+[ 2026-01-26 18:39:16,412 ] 97 werkzeug - INFO - 127.0.0.1 - - [26/Jan/2026 18:39:16] "POST /predictdata HTTP/1.1" 200 -
+[ 2026-01-26 18:39:34,003 ] 97 werkzeug - INFO - 127.0.0.1 - - [26/Jan/2026 18:39:34] "POST /predictdata HTTP/1.1" 200 -

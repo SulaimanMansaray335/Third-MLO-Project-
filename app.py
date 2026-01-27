@@ -23,21 +23,33 @@ def predict_datapoint():
         except Exception as e:
             return render_template('home.html', results=f"Model import error: {e}")
 
+        def to_float(field_name, default=0.0):
+            val = request.form.get(field_name)
+            try:
+                return float(val)
+            except Exception:
+                return default
+
         data = CustomData(
-            fixed_acidity = request.form.get('fixed_acidity'),
-            volatile_acidity = request.form.get('volatile_acidity'),
-            citric_acid = request.form.get('citric_acid'),
-            residual_sugar = request.form.get('residual_sugar'),
-            chlorides = request.form.get('chlorides'),
-            free_sulfur_dioxide = float(request.form.get('free_sulfur_dioxide')),
-            total_sulfur_dioxide = float(request.form.get('total_sulfur_dioxide')),
-            density = float(request.form.get('density')),
-            pH = float(request.form.get('pH')),
-            sulphates = float(request.form.get('sulphates')),
-            alcohol = float(request.form.get('alcohol'))
+            fixed_acidity = to_float('fixed_acidity'),
+            volatile_acidity = to_float('volatile_acidity'),
+            citric_acid = to_float('citric_acid'),
+            residual_sugar = to_float('residual_sugar'),
+            chlorides = to_float('chlorides'),
+            free_sulfur_dioxide = to_float('free_sulfur_dioxide'),
+            total_sulfur_dioxide = to_float('total_sulfur_dioxide'),
+            density = to_float('density'),
+            pH = to_float('pH'),
+            sulphates = to_float('sulphates'),
+            alcohol = to_float('alcohol')
         )
 
         pred_df = data.get_data_as_data_frame()
+        # ensure numeric dtypes for all columns
+        try:
+            pred_df = pred_df.apply(pd.to_numeric, errors='raise')
+        except Exception:
+            pred_df = pred_df.apply(pd.to_numeric, errors='coerce')
         # load saved model or preprocessor+model and call predict on an instance
         try:
             import os

@@ -1,0 +1,29 @@
+[ 2026-01-26 18:45:51,186 ] 17 root - INFO - Initiate the data ingestion
+[ 2026-01-26 18:45:52,146 ] 54 root - INFO - Performed train test split on the dataframe
+[ 2026-01-26 18:45:52,151 ] 56 root - INFO - Exited split_data_as_train_test method of Data_Ingestion class
+[ 2026-01-26 18:45:52,152 ] 62 root - INFO - Exporting train and test file path.
+[ 2026-01-26 18:45:52,165 ] 71 root - INFO - Exported train and test file path
+[ 2026-01-26 18:45:52,165 ] 19 root - INFO - Data initiation completed
+[ 2026-01-26 18:45:52,173 ] 23 root - INFO - Initiate the Data Validation
+[ 2026-01-26 18:45:52,181 ] 34 root - INFO - Required number of columns: 2
+[ 2026-01-26 18:45:52,181 ] 35 root - INFO - Data frame has columns: 12
+[ 2026-01-26 18:45:52,181 ] 34 root - INFO - Required number of columns: 2
+[ 2026-01-26 18:45:52,181 ] 35 root - INFO - Data frame has columns: 12
+[ 2026-01-26 18:45:52,219 ] 25 root - INFO - Data Validation completed
+[ 2026-01-26 18:45:52,219 ] 28 root - INFO - Initiate the Data Transformation
+[ 2026-01-26 18:45:52,219 ] 48 root - INFO - Entered initiate_data_transformation method of DataTransformation class
+[ 2026-01-26 18:45:52,219 ] 50 root - INFO - Starting data transformation
+[ 2026-01-26 18:45:52,227 ] 33 root - INFO - Entered get_data_transformer_object method of Data Transformer class
+[ 2026-01-26 18:45:52,227 ] 38 root - INFO - Initialize KNNImputer with {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[ 2026-01-26 18:45:52,235 ] 43 root - INFO - Entered the save_obj method of Mainutils class
+[ 2026-01-26 18:45:52,236 ] 47 root - INFO - Exited the save_obj method of Mainutils class
+[ 2026-01-26 18:45:52,236 ] 43 root - INFO - Entered the save_obj method of Mainutils class
+[ 2026-01-26 18:45:52,237 ] 47 root - INFO - Exited the save_obj method of Mainutils class
+[ 2026-01-26 18:45:52,237 ] 32 root - INFO - Data Transformation completed
+[ 2026-01-26 18:45:52,237 ] 33 root - INFO - Initiate Model Trainer
+[ 2026-01-26 19:17:39,995 ] 43 root - INFO - Entered the save_obj method of Mainutils class
+[ 2026-01-26 19:17:40,014 ] 47 root - INFO - Exited the save_obj method of Mainutils class
+[ 2026-01-26 19:17:40,014 ] 43 root - INFO - Entered the save_obj method of Mainutils class
+[ 2026-01-26 19:17:40,034 ] 47 root - INFO - Exited the save_obj method of Mainutils class
+[ 2026-01-26 19:17:40,034 ] 121 root - INFO - Model trainer artifact: ModelTrainerArtifact(trained_model_file_path='artifacts\\01_26_2026_18_45_48\\model_trainer\\trained_model\\model.pk1', train_metric_artifact=RegressionMetricArtifact(r2_score=0.9999970563553838, mean_squared_error=np.float64(0.0013799953378907507), mean_absolute_error=0.0005558636898729744), test_metric_artifact=RegressionMetricArtifact(r2_score=0.9196490511869497, mean_squared_error=np.float64(0.23126479224987534), mean_absolute_error=0.06963183060288429))
+[ 2026-01-26 19:17:40,062 ] 37 root - INFO - Model Trainer aftifact created

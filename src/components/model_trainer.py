@@ -28,13 +28,13 @@ class ModelTrainer:
     def track_mlflow(self, best_model, regressionmetric):
         with mlflow.start_run():
             r2_score = regressionmetric.r2_score
-            mae_score = regressionmetric.mae_Score
-            mse_score = regressionmetric.mse_score
+            mae_score = regressionmetric.mean_absolute_error
+            mse_score = regressionmetric.mean_squared_error
 
             mlflow.log_metric("r2_score", r2_score)
             mlflow.log_metric("mae_score", mae_score)
             mlflow.log_metric("mse_score", mse_score)
-            mlflow.sklearn.log_modl(best_model, "model")
+            mlflow.sklearn.log_model(best_model, "model")
         
     def train_model(self, x_train, y_train, x_test, y_test):
         models = {
@@ -110,7 +110,7 @@ class ModelTrainer:
         os.makedirs(model_dir_path, exist_ok = True)
 
         Wine_Model = WineModel(preprocessor = preprocessor, model = best_model)
-        save_obj(self.model_trainer_config.trained_model_file_path, obj = WineModel)
+        save_obj(self.model_trainer_config.trained_model_file_path, obj = Wine_Model)
 
         save_obj("final_model/model.pk1", best_model)
 

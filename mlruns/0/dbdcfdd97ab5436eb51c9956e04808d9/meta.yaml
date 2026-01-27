@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/tariq/Desktop/Third%20MLO%20Project/mlruns/0/dbdcfdd97ab5436eb51c9956e04808d9/artifacts
+end_time: 1769470569499
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: dbdcfdd97ab5436eb51c9956e04808d9
+run_name: bouncy-midge-94
+run_uuid: dbdcfdd97ab5436eb51c9956e04808d9
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769470567121
+status: 3
+tags: []
+user_id: tariq
